@@ -1,0 +1,6 @@
+﻿-r requirements-dev.txt
+ucimlrepo==0.0.7
+requests==2.34.2
+pyarrow==26.0.1
+datasets==5.2.0
+huggingface-hub==2.6.0

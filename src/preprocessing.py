@@ -25,6 +25,27 @@ URL_ONLY_FEATURES = [
     "IsHTTPS",
 ]
 
+# Reduced feature set: straightforward URL characteristics.
+# Excludes potentially dataset-specific engineered features.
+
+REDUCED_URL_FEATURES = [
+    "URLLength",
+    "DomainLength",
+    "IsDomainIP",
+    "TLDLength",
+    "NoOfSubDomain",
+    "NoOfLettersInURL",
+    "LetterRatioInURL",
+    "NoOfDegitsInURL",
+    "DegitRatioInURL",
+    "NoOfEqualsInURL",
+    "NoOfQMarkInURL",
+    "NoOfAmpersandInURL",
+    "NoOfOtherSpecialCharsInURL",
+    "SpacialCharRatioInURL",
+    "IsHTTPS",
+]
+
 
 def select_url_features(X):
     """Return only the selected URL-derived features."""
@@ -106,3 +127,18 @@ def get_evaluation_group(domain):
         return hostname
 
     return registered_domain
+
+def select_reduced_url_features(X):
+    """Return only the reduced URL feature set."""
+
+    missing = [
+        column for column in REDUCED_URL_FEATURES
+        if column not in X.columns
+    ]
+
+    if missing:
+        raise ValueError(
+            f"Missing required features: {missing}"
+        )
+
+    return X[REDUCED_URL_FEATURES].copy()
