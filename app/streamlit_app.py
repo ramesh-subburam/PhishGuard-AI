@@ -4,7 +4,7 @@ import json
 import joblib
 import pandas as pd
 import streamlit as st
-
+from huggingface_hub import hf_hub_download
 from pathlib import Path
 from datetime import datetime
 from urllib.parse import urlsplit
@@ -122,6 +122,7 @@ except Exception as error:
     st.stop()
 
 
+
 # ==========================================
 # 6. LOAD MODEL
 # ==========================================
@@ -129,13 +130,16 @@ except Exception as error:
 @st.cache_resource
 def load_model():
 
-    if not MODEL_PATH.exists():
+    if MODEL_PATH.exists():
+        model_file = MODEL_PATH
 
-        raise FileNotFoundError(
-            f"Experimental model not found: {MODEL_PATH}"
+    else:
+        model_file = hf_hub_download(
+            repo_id="ram1170/phishguard-ai-model",
+            filename="raw_url_rf_source_weighted_experiment.joblib"
         )
 
-    artifact = joblib.load(MODEL_PATH)
+    artifact = joblib.load(model_file)
 
     pipeline = artifact.get("pipeline")
 
